@@ -36,6 +36,7 @@ android_library {
     ],
     static_libs: [
         "android.hardware.radio.ims.media-V2-java",
+        "imsmedia_flags_java_lib",
         // TODO: move this to libs after API review
         "ImsMediaFramework",
     ],
