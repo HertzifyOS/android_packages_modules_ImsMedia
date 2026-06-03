@@ -32,12 +32,12 @@ public class ImsAudioSession implements ImsMediaSession {
     private static final String TAG = "ImsAudioSession";
     private final IImsAudioSession miSession;
 
-    /** @hide */
+    @Hide
     public ImsAudioSession(final IImsAudioSession session) {
         miSession = session;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public IBinder getBinder() {
         return miSession.asBinder();

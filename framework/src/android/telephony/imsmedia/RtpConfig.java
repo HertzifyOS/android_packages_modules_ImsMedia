@@ -59,7 +59,7 @@ public abstract class RtpConfig implements Parcelable {
     /* definition of uninitialized port number*/
     public static final int UNINITIALIZED_PORT = -1;
 
-    /** @hide */
+    @Hide
     @IntDef(
         value = {
            MEDIA_DIRECTION_NO_FLOW,
@@ -88,7 +88,7 @@ public abstract class RtpConfig implements Parcelable {
     @Nullable
     private AnbrMode mAnbrMode;
 
-    /** @hide */
+    @Hide
     RtpConfig(int type, Parcel in) {
         mType = type;
         mDirection = in.readInt();
@@ -104,7 +104,7 @@ public abstract class RtpConfig implements Parcelable {
         mAnbrMode = in.readParcelable(AnbrMode.class.getClassLoader(), AnbrMode.class);
     }
 
-    /** @hide **/
+    @Hide
     RtpConfig(int type, AbstractBuilder builder) {
         mType = type;
         mDirection = builder.mDirection;

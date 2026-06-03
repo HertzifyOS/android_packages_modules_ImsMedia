@@ -32,13 +32,13 @@ public class VideoSessionCallback extends ImsMediaManager.SessionCallback {
 
     private final CallbackBinder mCallbackBinder = new CallbackBinder(this);
 
-    /** @hide */
+    @Hide
     @Override
     public IBinder getBinder() {
         return mCallbackBinder;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public void setExecutor(final Executor executor) {
         mCallbackBinder.setExecutor(executor);

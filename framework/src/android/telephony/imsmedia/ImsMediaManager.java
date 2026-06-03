@@ -244,13 +244,14 @@ public class ImsMediaManager {
     }
 
     public static abstract class SessionCallback {
-        /** @hide */
+
+        @Hide
         public IBinder getBinder() {
             // Base Implementation
             return null;
         }
 
-        /** @hide */
+        @Hide
         public void setExecutor(Executor executor) {
             // Base Implementation
         }

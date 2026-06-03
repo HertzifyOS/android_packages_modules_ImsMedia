@@ -33,12 +33,12 @@ public class ImsVideoSession implements ImsMediaSession {
     private static final String TAG = "ImsVideoSession";
     private final IImsVideoSession mSession;
 
-    /** @hide */
+    @Hide
     public ImsVideoSession(final IImsVideoSession session) {
         mSession = session;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public IBinder getBinder() {
         return mSession.asBinder();

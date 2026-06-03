@@ -35,7 +35,7 @@ public interface ImsMediaSession {
     int SESSION_TYPE_VIDEO = 1;
     int SESSION_TYPE_RTT = 2;
 
-    /** @hide */
+    @Hide
     @IntDef(value = {
             SESSION_TYPE_AUDIO,
             SESSION_TYPE_VIDEO,
@@ -54,7 +54,7 @@ public interface ImsMediaSession {
     /** Real Time Control Protocol, see RFC 3550 */
     int PACKET_TYPE_RTCP = 1;
 
-    /** @hide */
+    @Hide
     @IntDef(value = {
             PACKET_TYPE_RTP,
             PACKET_TYPE_RTCP,
@@ -80,7 +80,7 @@ public interface ImsMediaSession {
     /** The request is not supported by the vendor implementation */
     int RESULT_NOT_SUPPORTED = RtpError.NOT_SUPPORTED;
 
-    /** @hide */
+    @Hide
     @IntDef(value = {
             RESULT_SUCCESS,
             RESULT_INVALID_PARAM,
@@ -94,7 +94,7 @@ public interface ImsMediaSession {
     public @interface SessionOperationResult {
     }
 
-    /** @hide */
+    @Hide
     public IBinder getBinder();
 
     /** Returns the unique session identifier */

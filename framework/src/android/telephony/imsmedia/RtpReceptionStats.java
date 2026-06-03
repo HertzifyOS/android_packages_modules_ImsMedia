@@ -46,7 +46,7 @@ public final class RtpReceptionStats implements Parcelable {
     /* The round trip time delay in millisecond when latest RTP packet received */
     private int mRoundTripTimeMs;
 
-    /** @hide **/
+    @Hide
     public RtpReceptionStats(Parcel in) {
         mRtpTimestamp = in.readInt();
         mRtcpSrTimestamp = in.readInt();
@@ -63,27 +63,27 @@ public final class RtpReceptionStats implements Parcelable {
         this.mRoundTripTimeMs = roundtrip;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtpTimestamp() {
         return mRtpTimestamp;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtcpSrTimestamp() {
         return mRtcpSrTimestamp;
     }
 
-    /** @hide **/
+    @Hide
     public long getRtcpSrNtpTimestamp() {
         return mRtcpSrNtpTimestamp;
     }
 
-    /** @hide **/
+    @Hide
     public int getJitterBufferMs() {
         return mJitterBufferMs;
     }
 
-    /** @hide **/
+    @Hide
     public int getRoundTripTimeMs() {
         return mRoundTripTimeMs;
     }

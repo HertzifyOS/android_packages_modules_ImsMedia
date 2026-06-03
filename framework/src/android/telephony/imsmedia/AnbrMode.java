@@ -34,34 +34,34 @@ public final class AnbrMode implements Parcelable {
     private int mAnbrUplinkMode;
     private int mAnbrDownlinkMode;
 
-    /** @hide **/
+    @Hide
     public AnbrMode(Parcel in) {
         mAnbrUplinkMode = in.readInt();
         mAnbrDownlinkMode = in.readInt();
     }
 
-    /** @hide */
+    @Hide
     AnbrMode(Builder builder) {
         this.mAnbrUplinkMode = builder.mAnbrUplinkMode;
         this.mAnbrDownlinkMode = builder.mAnbrDownlinkMode;
     }
 
-    /** @hide **/
+    @Hide
     public int getAnbrUplinkCodecMode() {
         return mAnbrUplinkMode;
     }
 
-    /** @hide **/
+    @Hide
     public void setAnbrUplinkCodecMode(final int anbrUplinkMode) {
         this.mAnbrUplinkMode = anbrUplinkMode;
     }
 
-    /** @hide **/
+    @Hide
     public int getAnbrDownlinkCodecMode() {
         return mAnbrDownlinkMode;
     }
 
-    /** @hide **/
+    @Hide
     public void setAnbrDownlinkCodecMode(final int anbrDownlinkMode) {
         this.mAnbrDownlinkMode = anbrDownlinkMode;
     }

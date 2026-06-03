@@ -29,12 +29,12 @@ public class ImsTextSession implements ImsMediaSession {
     private static final String TAG = "ImsTextSession";
     private final IImsTextSession mSession;
 
-    /** @hide */
+    @Hide
     public ImsTextSession(final IImsTextSession session) {
         mSession = session;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public IBinder getBinder() {
         return mSession.asBinder();

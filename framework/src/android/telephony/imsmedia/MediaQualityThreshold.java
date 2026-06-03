@@ -40,7 +40,7 @@ public final class MediaQualityThreshold implements Parcelable {
     private final boolean mNotifyCurrentStatus;
     private final int mVideoBitrateBps;
 
-    /** @hide **/
+    @Hide
     public MediaQualityThreshold(Parcel in) {
         int arrayLength = in.readInt();
         mRtpInactivityTimerMillis = new int[arrayLength];
@@ -64,7 +64,7 @@ public final class MediaQualityThreshold implements Parcelable {
         mVideoBitrateBps = in.readInt();
     }
 
-    /** @hide **/
+    @Hide
     public MediaQualityThreshold(Builder builder) {
         mRtpInactivityTimerMillis = Arrays.copyOf(builder.mRtpInactivityTimerMillis,
             builder.mRtpInactivityTimerMillis.length);
@@ -79,37 +79,37 @@ public final class MediaQualityThreshold implements Parcelable {
         mVideoBitrateBps = builder.mVideoBitrateBps;
     }
 
-    /** @hide **/
+    @Hide
     public int[] getRtpInactivityTimerMillis() {
         return mRtpInactivityTimerMillis;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtcpInactivityTimerMillis() {
         return mRtcpInactivityTimerMillis;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtpHysteresisTimeInMillis() {
         return mRtpHysteresisTimeInMillis;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtpPacketLossDurationMillis() {
         return mRtpPacketLossDurationMillis;
     }
 
-    /** @hide **/
+    @Hide
     public int[] getRtpPacketLossRate() {
         return mRtpPacketLossRate;
     }
 
-    /** @hide **/
+    @Hide
     public int[] getRtpJitterMillis() {
         return mRtpJitterMillis;
     }
 
-    /** @hide **/
+    @Hide
     public boolean getNotifyCurrentStatus() {
         return mNotifyCurrentStatus;
     }
