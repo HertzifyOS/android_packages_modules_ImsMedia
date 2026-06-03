@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * The class represents RTP (Real Time Control) configuration for video stream.
- *
- * @hide
  */
+@Hide
 public final class VideoConfig extends RtpConfig {
 
     /** The mode that camera preview is displaying in the preview surface and the video frame does

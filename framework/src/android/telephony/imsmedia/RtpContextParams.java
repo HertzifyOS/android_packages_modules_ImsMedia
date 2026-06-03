@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -27,9 +28,8 @@ import java.util.Objects;
 /**
  * Class to encapsulate RTP (Real-time Transport Protocol) parameters
  * required for RTP context transfer to maintain RTP stream continuity
- *
- * @hide
  */
+@Hide
 
 public final class RtpContextParams implements Parcelable {
     /** Synchronization source (SSRC) identifier of RTP stream **/

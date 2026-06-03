@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * The class represents RTP (Real Time Control) configuration for audio stream.
- *
- * @hide
  */
+@Hide
 public final class AudioConfig extends RtpConfig {
     /** Adaptive Multi-Rate */
     public static final int CODEC_AMR = android.hardware.radio.ims.media.CodecType.AMR;

@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * The class represents EVS (Enhanced Voice Services) codec parameters.
- *
- * @hide
  */
+@Hide
 public final class EvsParams implements Parcelable {
     /** EVS band not specified */
     public static final int EVS_BAND_NONE = 0;

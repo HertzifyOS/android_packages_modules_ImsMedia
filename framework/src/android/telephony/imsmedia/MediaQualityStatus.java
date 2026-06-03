@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -26,9 +27,8 @@ import java.util.Objects;
 
 /**
  * Class to set the media quality status for notifications
- *
- * @hide
  */
+@Hide
 
 public final class MediaQualityStatus implements Parcelable {
     private final int mRtpInactivityTimeMillis;

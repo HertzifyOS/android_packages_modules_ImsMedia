@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.telephony.ims.RtpHeaderExtension;
@@ -25,9 +26,8 @@ import java.util.List;
 
 /**
  * API to manage the audio session
- *
- * @hide
  */
+@Hide
 public class ImsAudioSession implements ImsMediaSession {
     private static final String TAG = "ImsAudioSession";
     private final IImsAudioSession miSession;

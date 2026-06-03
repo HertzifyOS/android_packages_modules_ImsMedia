@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -26,9 +27,8 @@ import java.util.Objects;
 
 /**
  * The class represents ANBR (Access Network Bitrate Recommendation) parameters.
- *
- * @hide
  */
+@Hide
 public final class AnbrMode implements Parcelable {
 
     private int mAnbrUplinkMode;

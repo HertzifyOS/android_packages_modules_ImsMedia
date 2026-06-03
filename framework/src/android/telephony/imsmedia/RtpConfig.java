@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.net.InetAddresses;
 import android.os.Parcel;
@@ -32,9 +33,8 @@ import java.util.Objects;
 
 /**
  * Class to encapsulate RTP (Real Time Protocol) configurations
- *
- * @hide
  */
+@Hide
 public abstract class RtpConfig implements Parcelable {
     public static final int TYPE_AUDIO = 0;
     public static final int TYPE_VIDEO = 1;
@@ -269,9 +269,8 @@ public abstract class RtpConfig implements Parcelable {
 
     /**
      * Used by child classes for parceling.
-     *
-     * @hide
      */
+    @Hide
     @CallSuper
     public void writeToParcel(Parcel dest, int type) {
         dest.writeInt(type);

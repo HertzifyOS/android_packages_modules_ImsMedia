@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.hardware.radio.ims.media.RtpError;
 import android.os.IBinder;
@@ -27,9 +28,8 @@ import java.lang.annotation.RetentionPolicy;
  * Implemented by classes that encapsulates RTP session eg. Audio, Video or RTT
  *
  * Use the instanceof keyword to determine the underlying type.
- *
- * @hide
  */
+@Hide
 public interface ImsMediaSession {
     int SESSION_TYPE_AUDIO = 0;
     int SESSION_TYPE_VIDEO = 1;

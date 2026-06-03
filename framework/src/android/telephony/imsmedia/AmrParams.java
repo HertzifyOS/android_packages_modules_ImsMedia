@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * The class represents AMR (Adaptive Multi-Rate) codec parameters.
- *
- * @hide
  */
+@Hide
 public final class AmrParams implements Parcelable {
     /** 4.75 kbps for AMR / 6.6 kbps for AMR-WB */
     public static final int AMR_MODE_0 = 1 << 0;

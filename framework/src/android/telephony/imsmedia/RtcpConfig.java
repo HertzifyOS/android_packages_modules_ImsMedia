@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -28,9 +29,8 @@ import java.util.Objects;
 
 /**
  * The class represents RTCP (Real Time Control Protocol) configurations.
- *
- * @hide
  */
+@Hide
 public final class RtcpConfig implements Parcelable {
     /**
      * RTCP XR (extended report) types are not specified,

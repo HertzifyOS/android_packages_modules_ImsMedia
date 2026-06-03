@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -29,9 +30,8 @@ import java.util.Objects;
 
 /**
  * The class represents RTP (Real Time Control) configuration for text stream.
- *
- * @hide
  */
+@Hide
 public final class TextConfig extends RtpConfig {
 
     public static final int TEXT_CODEC_NONE = 0;

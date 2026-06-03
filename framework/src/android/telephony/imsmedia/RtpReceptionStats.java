@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -27,9 +28,8 @@ import java.util.Objects;
 /**
  * Class to encapsulate RTP (Real-time Transport Protocol) reception parameters required to transfer
  * the reception statistics for the delay adjustment
- *
- * @hide
  */
+@Hide
 
 public final class RtpReceptionStats implements Parcelable {
     /* The timestamp reflects the sampling instant of the latest RTP packet received */

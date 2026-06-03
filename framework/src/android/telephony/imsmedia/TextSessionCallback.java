@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.Binder;
 import android.os.IBinder;
 
@@ -23,9 +24,8 @@ import java.util.concurrent.Executor;
 
 /**
  * Text session callback APIs
- *
- * @hide
  */
+@Hide
 public class TextSessionCallback extends ImsMediaManager.SessionCallback {
 
     private final CallbackBinder mCallbackBinder = new CallbackBinder(this);

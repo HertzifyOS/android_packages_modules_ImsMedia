@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -27,9 +28,8 @@ import java.util.Objects;
 
 /**
  * Class to set the threshold for media quality status notifications
- *
- * @hide
  */
+@Hide
 public final class MediaQualityThreshold implements Parcelable {
     private final int[] mRtpInactivityTimerMillis;
     private final int mRtcpInactivityTimerMillis;
