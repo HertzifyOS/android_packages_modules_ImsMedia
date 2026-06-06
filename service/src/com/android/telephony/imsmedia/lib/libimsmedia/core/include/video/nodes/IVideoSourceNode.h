@@ -20,7 +20,6 @@
 #include <BaseNode.h>
 #include <ImsMediaVideoSource.h>
 #include <android/native_window.h>
-#include <mutex>
 
 /**
  * @brief This class is interface between audio device and ims media packetization node
@@ -73,7 +72,7 @@ protected:
     uint32_t mBitrate;
     int8_t mSamplingRate;
     uint32_t mIntraInterval;
-    android::String8 mImagePath;
+    std::string mImagePath;
     uint32_t mDeviceOrientation;
     ANativeWindow* mWindow;
     int32_t mMinBitrateThreshold;

@@ -58,7 +58,7 @@ ImsMediaAudioSource::~ImsMediaAudioSource() {}
 
 void ImsMediaAudioSource::SetUplinkCallback(IFrameCallback* callback)
 {
-    std::lock_guard<std::mutex> guard(mMutexUplink);
+    ImsMediaMutex::Autolock lock(mMutexUplink);
     mCallback = callback;
 }
 
@@ -182,7 +182,7 @@ void ImsMediaAudioSource::Stop()
         mConditionExit.wait_timeout(AUDIO_STOP_TIMEOUT);
     }
 
-    std::lock_guard<std::mutex> guard(mMutexUplink);
+    ImsMediaMutex::Autolock lock(mMutexUplink);
 
     if (mAudioStream != nullptr)
     {
@@ -222,7 +222,7 @@ void ImsMediaAudioSource::ProcessCmr(const uint32_t cmr)
         return;
     }
 
-    std::lock_guard<std::mutex> guard(mMutexUplink);
+    ImsMediaMutex::Autolock lock(mMutexUplink);
     mMode = cmr;
     stopCodec();
     startCodec();
@@ -303,6 +303,20 @@ void* ImsMediaAudioSource::run()
                     }
                     size = 0;
                 }
+                else if (mCodecType == kAudioCodecL16)
+                {
+                    if (ptsUsec == 0)
+                    {
+                        ptsUsec = ImsMediaTimer::GetTimeInMicroSeconds() / 1000;
+                    }
+
+                    if (mCallback != nullptr)
+                    {
+                        mCallback->onDataFrame(
+                                (uint8_t*)buffer, (mBufferSize * 2), ptsUsec, evsFlags);
+                    }
+                    size = 0;
+                }
             }
         }
 
@@ -370,7 +384,7 @@ void ImsMediaAudioSource::openAudioStream()
 
 void ImsMediaAudioSource::restartAudioStream()
 {
-    std::lock_guard<std::mutex> guard(mMutexUplink);
+    ImsMediaMutex::Autolock lock(mMutexUplink);
 
     if (mAudioStream == nullptr)
     {

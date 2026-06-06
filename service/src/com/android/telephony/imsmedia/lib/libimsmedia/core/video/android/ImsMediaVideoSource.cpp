@@ -43,7 +43,7 @@ ImsMediaVideoSource::ImsMediaVideoSource()
     mFramerate = 0;
     mBitrate = 0;
     mIntraInterval = 1;
-    mImagePath = android::String8("");
+    mImagePath = "";
     mDeviceOrientation = -1;
     mTimestamp = 0;
     mPrevTimestamp = 0;
@@ -54,7 +54,7 @@ ImsMediaVideoSource::~ImsMediaVideoSource() {}
 
 void ImsMediaVideoSource::SetListener(IVideoSourceCallback* listener)
 {
-    std::lock_guard<std::mutex> guard(mMutex);
+    ImsMediaMutex::Autolock lock(mMutex);
     mListener = listener;
 }
 
@@ -71,7 +71,7 @@ void ImsMediaVideoSource::SetCameraConfig(const uint32_t cameraId, const uint32_
     mCameraZoom = cameraZoom;
 }
 
-void ImsMediaVideoSource::SetImagePath(const android::String8& path)
+void ImsMediaVideoSource::SetImagePath(const std::string& path)
 {
     IMLOGD1("[SetImagePath] path[%s]", path.c_str());
     mImagePath = path;
@@ -312,7 +312,7 @@ void ImsMediaVideoSource::Stop()
 {
     IMLOGD0("[Stop]");
 
-    std::lock_guard<std::mutex> guard(mMutex);
+    ImsMediaMutex::Autolock lock(mMutex);
     mStopped = true;
 
     if (mImageReader != nullptr)
@@ -356,13 +356,13 @@ void ImsMediaVideoSource::Stop()
 
 bool ImsMediaVideoSource::IsStopped()
 {
-    std::lock_guard<std::mutex> guard(mMutex);
+    ImsMediaMutex::Autolock lock(mMutex);
     return mStopped;
 }
 
 void ImsMediaVideoSource::onCameraFrame(AImage* pImage)
 {
-    std::lock_guard<std::mutex> guard(mMutex);
+    ImsMediaMutex::Autolock lock(mMutex);
 
     if (mImageReader == nullptr || pImage == nullptr)
     {
@@ -451,7 +451,7 @@ void ImsMediaVideoSource::onCameraFrame(AImage* pImage)
 bool ImsMediaVideoSource::changeBitrate(const uint32_t bitrate)
 {
     IMLOGD1("[changeBitrate] bitrate[%d]", bitrate);
-    std::lock_guard<std::mutex> guard(mMutex);
+    ImsMediaMutex::Autolock lock(mMutex);
 
     if (mStopped)
     {
@@ -474,7 +474,7 @@ bool ImsMediaVideoSource::changeBitrate(const uint32_t bitrate)
 void ImsMediaVideoSource::requestIdrFrame()
 {
     IMLOGD0("[requestIdrFrame]");
-    std::lock_guard<std::mutex> guard(mMutex);
+    ImsMediaMutex::Autolock lock(mMutex);
 
     if (mStopped)
     {

@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.net.InetAddresses;
 import android.os.Parcel;
@@ -32,9 +33,8 @@ import java.util.Objects;
 
 /**
  * Class to encapsulate RTP (Real Time Protocol) configurations
- *
- * @hide
  */
+@Hide
 public abstract class RtpConfig implements Parcelable {
     public static final int TYPE_AUDIO = 0;
     public static final int TYPE_VIDEO = 1;
@@ -59,7 +59,7 @@ public abstract class RtpConfig implements Parcelable {
     /* definition of uninitialized port number*/
     public static final int UNINITIALIZED_PORT = -1;
 
-    /** @hide */
+    @Hide
     @IntDef(
         value = {
            MEDIA_DIRECTION_NO_FLOW,
@@ -88,7 +88,7 @@ public abstract class RtpConfig implements Parcelable {
     @Nullable
     private AnbrMode mAnbrMode;
 
-    /** @hide */
+    @Hide
     RtpConfig(int type, Parcel in) {
         mType = type;
         mDirection = in.readInt();
@@ -104,7 +104,7 @@ public abstract class RtpConfig implements Parcelable {
         mAnbrMode = in.readParcelable(AnbrMode.class.getClassLoader(), AnbrMode.class);
     }
 
-    /** @hide **/
+    @Hide
     RtpConfig(int type, AbstractBuilder builder) {
         mType = type;
         mDirection = builder.mDirection;
@@ -269,9 +269,8 @@ public abstract class RtpConfig implements Parcelable {
 
     /**
      * Used by child classes for parceling.
-     *
-     * @hide
      */
+    @Hide
     @CallSuper
     public void writeToParcel(Parcel dest, int type) {
         dest.writeInt(type);
@@ -297,16 +296,12 @@ public abstract class RtpConfig implements Parcelable {
             CREATOR = new Parcelable.Creator() {
                 public RtpConfig createFromParcel(Parcel in) {
                     int type = in.readInt();
-                    switch (type) {
-                        case TYPE_AUDIO:
-                            return new AudioConfig(in);
-                        case TYPE_VIDEO:
-                            return new VideoConfig(in);
-                        case TYPE_TEXT:
-                            return new TextConfig(in);
-                        default:
-                            throw new IllegalArgumentException("Bad Type Parcel");
-                    }
+                    return switch (type) {
+                        case TYPE_AUDIO -> new AudioConfig(in);
+                        case TYPE_VIDEO -> new VideoConfig(in);
+                        case TYPE_TEXT -> new TextConfig(in);
+                        default -> throw new IllegalArgumentException("Bad Type Parcel");
+                    };
                 }
 
                 public RtpConfig[] newArray(int size) {

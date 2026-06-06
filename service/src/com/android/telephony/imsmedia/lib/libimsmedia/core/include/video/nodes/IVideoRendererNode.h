@@ -24,7 +24,7 @@
 #include <ImsMediaVideoRenderer.h>
 #include <ImsMediaVideoUtil.h>
 #include <android/native_window.h>
-#include <mutex>
+#include <ImsMediaMutex.h>
 
 #define USE_JITTER_BUFFER  // off this definition ONLY for test purpose.
 #define DEMON_NTP2MSEC 65.55
@@ -78,6 +78,15 @@ public:
      */
     void SetPacketLossParam(uint32_t time, uint32_t rate);
 
+    /**
+     * @brief Adjust the delay in the jitter buffer to synchronize the video frame with the time of
+     *        audio timestamp
+     *
+     * @param delayMs The additional delay to the jitter buffer in milliseconds unit. The value is
+     *        always positive.
+     */
+    void AdjustDelay(const int32_t delayMs);
+
 private:
     bool hasStartingCode(uint8_t* buffer, uint32_t bufferSize);
     FrameType GetFrameType(uint8_t* buffer, uint32_t bufferSize);
@@ -93,7 +102,7 @@ private:
     std::unique_ptr<ImsMediaVideoRenderer> mVideoRenderer;
     ANativeWindow* mWindow;
     ImsMediaCondition mCondition;
-    std::mutex mMutex;
+    ImsMediaMutex mMutex;
     int32_t mCodecType;
     uint32_t mWidth;
     uint32_t mHeight;
@@ -110,6 +119,7 @@ private:
     uint32_t mLossRateThreshold;
     uint32_t mPrevTimestamp;
     uint32_t mCurrentFramerate;
+    std::string mCodecSprop;
 };
 
 #endif

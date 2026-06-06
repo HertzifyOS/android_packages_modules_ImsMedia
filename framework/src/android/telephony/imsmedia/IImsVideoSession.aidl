@@ -24,7 +24,7 @@ import android.view.Surface;
 /**
  * See ImsVideoSession for more information.
  *
- * {@hide}
+ * @hide
  */
 interface IImsVideoSession {
     int getSessionId();
@@ -34,5 +34,7 @@ interface IImsVideoSession {
     oneway void sendHeaderExtension(in List<RtpHeaderExtension> extensions);
     oneway void setMediaQualityThreshold(in MediaQualityThreshold threshold);
     oneway void requestVideoDataUsage();
+    oneway void requestRtpReceptionStats(in int intervalMs);
+    oneway void adjustDelay(in int delayMs);
 }
 

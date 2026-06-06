@@ -33,7 +33,11 @@ import android.telephony.ims.RtpHeaderExtension;
 import android.telephony.imsmedia.IImsVideoSessionCallback;
 import android.telephony.imsmedia.ImsMediaSession;
 import android.telephony.imsmedia.MediaQualityThreshold;
+import android.telephony.imsmedia.MediaQualityThresholdTest;
+import android.telephony.imsmedia.RtpReceptionStats;
+import android.telephony.imsmedia.RtpReceptionStatsTest;
 import android.telephony.imsmedia.VideoConfig;
+import android.telephony.imsmedia.VideoConfigTest;
 import android.testing.AndroidTestingRunner;
 import android.testing.TestableLooper;
 import android.view.Surface;
@@ -68,6 +72,8 @@ public class VideoSessionTest extends ImsMediaTest {
             RESOLUTION_WIDTH, RESOLUTION_HEIGHT, ImageFormat.JPEG, 1).getSurface();
     private static final Surface DISPLAY_SURFACE = ImageReader.newInstance(
             RESOLUTION_WIDTH, RESOLUTION_HEIGHT, ImageFormat.JPEG, 1).getSurface();
+    private static final int RECEPTION_DURATION = 10000;
+    private static final int DELAY_ADJUSTMENT = 100;
     private VideoSession mVideoSession;
     private VideoSession.VideoSessionHandler mHandler;
     private WakeLockManager mWakeLockManager;
@@ -78,24 +84,26 @@ public class VideoSessionTest extends ImsMediaTest {
     private VideoLocalSession mVideoLocalSession;
     @Mock
     private IImsVideoSessionCallback mCallback;
-    private TestableLooper mLooper;
 
     @Before
+    @Override
     public void setUp() {
+        mTestClass = VideoSessionTest.this;
+        super.setUp();
         MockitoAnnotations.initMocks(this);
         mVideoSession = new VideoSession(SESSION_ID, mCallback,
                 mVideoService, mVideoLocalSession, Looper.myLooper());
         mVideoListener = mVideoSession.getVideoListener();
         mHandler = mVideoSession.getVideoSessionHandler();
-        mTestClass = VideoSessionTest.this;
         mWakeLockManager = WakeLockManager.getInstance();
-        super.setUp();
     }
 
     @After
+    @Override
     public void tearDown() throws Exception {
-        super.tearDown();
+        processAllMessages();
         mWakeLockManager.cleanup();
+        super.tearDown();
     }
 
     private Parcel createParcel(int message, int result, VideoConfig config) {
@@ -110,7 +118,7 @@ public class VideoSessionTest extends ImsMediaTest {
     }
 
     @Test
-    public void testOpenSession() {
+    public void testOpenSessionWithoutVideoConfig() {
         DatagramSocket rtpSocket = null;
         DatagramSocket rtcpSocket = null;
 
@@ -195,6 +203,22 @@ public class VideoSessionTest extends ImsMediaTest {
         mVideoSession.requestVideoDataUsage();
         processAllMessages();
         verify(mVideoLocalSession, times(1)).requestVideoDataUsage();
+    }
+
+    @Test
+    public void testRequestRtpReceptionStats() {
+        // Query rtp reception stats
+        mVideoSession.requestRtpReceptionStats(RECEPTION_DURATION);
+        processAllMessages();
+        verify(mVideoLocalSession, times(1)).requestRtpReceptionStats(eq(RECEPTION_DURATION));
+    }
+
+    @Test
+    public void testAdjustDelay() {
+        // Apply delay
+        mVideoSession.adjustDelay(DELAY_ADJUSTMENT);
+        processAllMessages();
+        verify(mVideoLocalSession, times(1)).adjustDelay(eq(DELAY_ADJUSTMENT));
     }
 
     @Test
@@ -335,6 +359,18 @@ public class VideoSessionTest extends ImsMediaTest {
             assertThat(mWakeLockManager.mWakeLock.isHeld()).isEqualTo(false);
         } catch (RemoteException e) {
             fail("Failed to notify onSessionClosed: " + e);
+        }
+    }
+    @Test
+    public void testNotifyRtpReceptionStats() {
+        // Receive Rtp reception statistics notification
+        RtpReceptionStats stats = RtpReceptionStatsTest.createRtpReceptionStats();
+        Utils.sendMessage(mHandler, VideoSession.EVENT_NOTIFY_RECEPTION_STATS, stats);
+        processAllMessages();
+        try {
+            verify(mCallback, times(1)).notifyRtpReceptionStats(eq(stats));
+        } catch (RemoteException e) {
+            fail("Failed to notify RtpReceptionStats: " + e);
         }
     }
 }

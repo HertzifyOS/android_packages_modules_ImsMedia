@@ -23,7 +23,7 @@ import android.telephony.imsmedia.VideoConfig;
 /**
  * See ImsMediaManager for more information
  *
- * {@hide}
+ * @hide
  */
 oneway interface IImsMedia {
     void openSession(
@@ -40,5 +40,7 @@ oneway interface IImsMedia {
     * configurations and returns via IImsMediaCallback.
     **/
     void generateVideoSprop(in VideoConfig[] videoConfigList, in IBinder callback);
+
+    void setTestMode(int testMode);
 }
 

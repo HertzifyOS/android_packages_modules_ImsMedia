@@ -72,18 +72,19 @@ ImsMediaResult IVideoRendererNode::Start()
         VideoJitterBuffer* jitter = reinterpret_cast<VideoJitterBuffer*>(mJitterBuffer);
         jitter->SetCodecType(mCodecType);
         jitter->SetFramerate(mFramerate);
-        jitter->SetJitterBufferSize(15, 15, 25);
+        jitter->SetJitterBufferSize(200, 200, 400);
         jitter->StartTimer(mLossDuration / 1000, mLossRateThreshold);
     }
 
     Reset();
-    std::lock_guard<std::mutex> guard(mMutex);
+    ImsMediaMutex::Autolock lock(mMutex);
 
     if (mVideoRenderer)
     {
         mVideoRenderer->SetCodec(mCodecType);
         mVideoRenderer->SetResolution(mWidth, mHeight);
         mVideoRenderer->SetDeviceOrientation(mDeviceOrientation);
+        mVideoRenderer->SetCodecSprop(mCodecSprop);
         mVideoRenderer->SetSurface(mWindow);
 
         if (!mVideoRenderer->Start())
@@ -100,7 +101,7 @@ ImsMediaResult IVideoRendererNode::Start()
 void IVideoRendererNode::Stop()
 {
     IMLOGD0("[Stop]");
-    std::lock_guard<std::mutex> guard(mMutex);
+    ImsMediaMutex::Autolock lock(mMutex);
 
     if (mVideoRenderer)
     {
@@ -141,6 +142,7 @@ void IVideoRendererNode::SetConfig(void* config)
     mCvoValue = pConfig->getCvoValue();
     mDeviceOrientation = pConfig->getDeviceOrientationDegree();
     mFramerate = pConfig->getFramerate();
+    mCodecSprop = pConfig->getCodecSprop();
 }
 
 bool IVideoRendererNode::IsSameConfig(void* config)
@@ -155,12 +157,13 @@ bool IVideoRendererNode::IsSameConfig(void* config)
             mWidth == pConfig->getResolutionWidth() && mHeight == pConfig->getResolutionHeight() &&
             mCvoValue == pConfig->getCvoValue() &&
             mDeviceOrientation == pConfig->getDeviceOrientationDegree() &&
-            mSamplingRate == pConfig->getSamplingRateKHz());
+            mSamplingRate == pConfig->getSamplingRateKHz() &&
+            mCodecSprop == pConfig->getCodecSprop());
 }
 
 void IVideoRendererNode::ProcessData()
 {
-    std::lock_guard<std::mutex> guard(mMutex);
+    ImsMediaMutex::Autolock lock(mMutex);
     uint8_t* data = nullptr;
     uint32_t dataSize = 0;
     uint32_t prevTimestamp = 0;
@@ -338,6 +341,14 @@ void IVideoRendererNode::UpdateSurface(ANativeWindow* window)
 {
     IMLOGD1("[UpdateSurface] surface[%p]", window);
     mWindow = window;
+}
+
+void IVideoRendererNode::AdjustDelay(const int32_t delayMs)
+{
+    if (mJitterBuffer != nullptr)
+    {
+        reinterpret_cast<VideoJitterBuffer*>(mJitterBuffer)->SetAdditionalDelay(delayMs);
+    }
 }
 
 void IVideoRendererNode::UpdateRoundTripTimeDelay(int32_t delay)

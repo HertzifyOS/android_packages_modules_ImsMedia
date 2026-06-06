@@ -138,6 +138,7 @@ void AudioRtpPayloadDecoderNode::OnDataFromFrontNode(ImsMediaSubType subtype, ui
             break;
         case kAudioCodecPcmu:
         case kAudioCodecPcma:
+        case kAudioCodecL16:
             SendDataToRearNode(
                     MEDIASUBTYPE_RTPPAYLOAD, pData, nDataSize, nTimestamp, bMark, nSeqNum);
             break;
@@ -729,10 +730,7 @@ bool AudioRtpPayloadDecoderNode::ProcessCMRForEVS(
 
     if (eEVSPayloadHeaderMode == kRtpPayloadHeaderModeEvsHeaderFull)
     {
-        if (cmr_t < 8)  // cmr_type is 3bit validation.
-        {
-            eNewEVSCMRCodeType = cmr_t;
-        }
+        eNewEVSCMRCodeType = cmr_t;
 
         if (cmr_d < 16)  // cmr_define is 4bit validation
         {

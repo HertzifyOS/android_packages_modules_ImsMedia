@@ -195,7 +195,7 @@ void RtpEncoderNode::SetConfig(void* config)
         mRtpPayloadRx = pConfig->getRxPayloadTypeNumber();
         mRtpTxDtmfPayload = pConfig->getTxDtmfPayloadTypeNumber();
         mRtpRxDtmfPayload = pConfig->getRxDtmfPayloadTypeNumber();
-        mDtmfSamplingRate = pConfig->getDtmfsamplingRateKHz();
+        mDtmfSamplingRate = pConfig->getDtmfSamplingRateKHz();
 
         RtpContextParams rtpContextParams = pConfig->getRtpContextParams();
 
@@ -254,7 +254,7 @@ bool RtpEncoderNode::IsSameConfig(void* config)
                 mRtpPayloadRx == pConfig->getRxPayloadTypeNumber() &&
                 mRtpTxDtmfPayload == pConfig->getTxDtmfPayloadTypeNumber() &&
                 mRtpRxDtmfPayload == pConfig->getRxDtmfPayloadTypeNumber() &&
-                mDtmfSamplingRate == pConfig->getDtmfsamplingRateKHz());
+                mDtmfSamplingRate == pConfig->getDtmfSamplingRateKHz());
     }
     else if (mMediaType == IMS_MEDIA_VIDEO)
     {
@@ -433,7 +433,7 @@ void RtpEncoderNode::SetRtpHeaderExtension(std::list<RtpHeaderExtension>* listEx
 void RtpEncoderNode::ProcessAudioData(
         ImsMediaSubType subtype, uint8_t* data, uint32_t size, uint32_t timestamp)
 {
-    std::lock_guard<std::mutex> guard(mMutex);
+    ImsMediaMutex::Autolock lock(mMutex);
 
     uint32_t timeDiff;
     uint32_t timestampDiff;

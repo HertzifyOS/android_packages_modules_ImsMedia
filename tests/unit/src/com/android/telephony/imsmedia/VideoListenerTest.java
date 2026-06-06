@@ -27,7 +27,10 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import android.telephony.imsmedia.IImsVideoSessionCallback;
 import android.telephony.imsmedia.ImsMediaSession;
+import android.telephony.imsmedia.RtpReceptionStats;
+import android.telephony.imsmedia.RtpReceptionStatsTest;
 import android.telephony.imsmedia.VideoConfig;
+import android.telephony.imsmedia.VideoConfigTest;
 import android.testing.AndroidTestingRunner;
 import android.testing.TestableLooper;
 
@@ -47,6 +50,7 @@ public class VideoListenerTest extends ImsMediaTest {
     private static final int RESOLUTION_HEIGHT = 480;
     private static final long NATIVE_OBJECT = 1234L;
     private VideoListener mVideoListener;
+    private VideoSession mVideoSession;
     @Mock
     private VideoService mVideoService;
     @Mock
@@ -58,20 +62,22 @@ public class VideoListenerTest extends ImsMediaTest {
     private VideoConfig mVideoConfig;
 
     @Before
+    @Override
     public void setUp() {
+        mTestClass = VideoListenerTest.this;
+        super.setUp();
         MockitoAnnotations.initMocks(this);
-        VideoSession videoSession = new VideoSession(SESSION_ID, mMockIImsVideoSessionCallback,
+        mVideoSession = new VideoSession(SESSION_ID, mMockIImsVideoSessionCallback,
                 mVideoService, mMockVideoLocalSession, Looper.myLooper());
-        VideoSession.VideoSessionHandler handler = videoSession.getVideoSessionHandler();
+        VideoSession.VideoSessionHandler handler = mVideoSession.getVideoSessionHandler();
         mVideoListener = new VideoListener(handler);
         mVideoListener.setMediaCallback(mMockCallback);
         mVideoListener.setNativeObject(NATIVE_OBJECT);
         mVideoConfig = VideoConfigTest.createVideoConfig();
-        mTestClass = VideoListenerTest.this;
-        super.setUp();
     }
 
     @After
+    @Override
     public void tearDown() throws Exception {
         super.tearDown();
     }
@@ -195,5 +201,19 @@ public class VideoListenerTest extends ImsMediaTest {
         doNothing().when(mMockCallback).onSessionClosed(eq(SESSION_ID));
         parcel.recycle();
         verify(mMockCallback, times(1)).onSessionClosed(eq(SESSION_ID));
+    }
+
+    @Test
+    public void testEventNotifyReceptionStats() throws RemoteException {
+        Parcel parcel = Parcel.obtain();
+        parcel.writeInt(VideoSession.EVENT_NOTIFY_RECEPTION_STATS);
+        RtpReceptionStats stats = RtpReceptionStatsTest.createRtpReceptionStats();
+        stats.writeToParcel(parcel, 0);
+        parcel.setDataPosition(0);
+        mVideoListener.onMessage(parcel);
+        processAllMessages();
+        parcel.recycle();
+        verify(mMockIImsVideoSessionCallback,
+                times(1)).notifyRtpReceptionStats(eq(stats));
     }
 }

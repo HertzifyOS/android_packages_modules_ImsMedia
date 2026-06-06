@@ -36,15 +36,17 @@ import android.os.RemoteException;
 import android.telephony.CallQuality;
 import android.telephony.ims.RtpHeaderExtension;
 import android.telephony.imsmedia.AudioConfig;
+import android.telephony.imsmedia.AudioConfigTest;
+import android.telephony.imsmedia.CallQualityTest;
 import android.telephony.imsmedia.IImsAudioSessionCallback;
 import android.telephony.imsmedia.ImsMediaSession;
 import android.telephony.imsmedia.MediaQualityStatus;
+import android.telephony.imsmedia.MediaQualityStatusTest;
 import android.telephony.imsmedia.MediaQualityThreshold;
+import android.telephony.imsmedia.MediaQualityThresholdTest;
 import android.testing.AndroidTestingRunner;
 import android.testing.TestableLooper;
 
-import com.android.telephony.imsmedia.AudioSession;
-import com.android.telephony.imsmedia.Utils;
 import com.android.telephony.imsmedia.Utils.OpenSessionParams;
 
 import org.junit.After;
@@ -69,12 +71,9 @@ public class AudioOffloadTest extends ImsMediaTest {
     private static final int NO_RESOURCES = ImsMediaSession.RESULT_NO_RESOURCES;
     private static final int NO_MEMORY = ImsMediaSession.RESULT_NO_MEMORY;
     private static final int SUCCESS = ImsMediaSession.RESULT_SUCCESS;
-    private static final int PACKET_LOSS = 15;
-    private static final int JITTER = 200;
     private static final char DTMF_DIGIT = '7';
     private AudioSession audioSession;
     private AudioOffloadListener offloadListener;
-    private AudioSession.AudioSessionHandler handler;
     @Mock
     private IImsAudioSessionCallback callback;
     @Mock
@@ -85,21 +84,22 @@ public class AudioOffloadTest extends ImsMediaTest {
     private AudioOffloadService offloadService;
 
     @Before
+    @Override
     public void setUp() {
+        mTestClass = AudioOffloadTest.this;
+        super.setUp();
         MockitoAnnotations.initMocks(this);
         offloadService = spy(AudioOffloadService.getInstance());
         doReturn(imsMedia).when(offloadService).getIImsMedia();
         audioSession = new AudioSession(SESSION_ID, callback, null, null, offloadService,
                 Looper.myLooper());
-        handler = audioSession.getAudioSessionHandler();
         audioSession.setAudioOffload(true);
         offloadListener = audioSession.getOffloadListener();
         audioSession.onOpenSessionSuccess(imsMediaSession);
-        mTestClass = AudioOffloadTest.this;
-        super.setUp();
     }
 
     @After
+    @Override
     public void tearDown() throws Exception {
         super.tearDown();
     }
@@ -125,7 +125,7 @@ public class AudioOffloadTest extends ImsMediaTest {
 
         verify(offloadService, times(1)).openSession(eq(SESSION_ID), eq(params));
         try {
-            verify(imsMedia, times(1)).openSession(eq(SESSION_ID), any(), eq(null));
+            verify(imsMedia, times(1)).openSession(eq(SESSION_ID), any(), any());
         } catch (RemoteException e) {
             fail("Failed to invoke openSession:" + e);
         }

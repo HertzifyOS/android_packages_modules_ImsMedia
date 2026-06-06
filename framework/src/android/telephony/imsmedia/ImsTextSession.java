@@ -16,25 +16,25 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.util.Log;
 
 /**
  * API to manage the text session
- *
- * @hide
  */
+@Hide
 public class ImsTextSession implements ImsMediaSession {
     private static final String TAG = "ImsTextSession";
     private final IImsTextSession mSession;
 
-    /** @hide */
+    @Hide
     public ImsTextSession(final IImsTextSession session) {
         mSession = session;
     }
 
-    /** @hide */
+    @Hide
     @Override
     public IBinder getBinder() {
         return mSession.asBinder();
@@ -45,7 +45,7 @@ public class ImsTextSession implements ImsMediaSession {
         try {
             return mSession.getSessionId();
         } catch (RemoteException e) {
-            Log.e(TAG, "Failed to get session ID: " + e);
+            Log.e(TAG, "Failed to get session ID", e);
         }
 
         return -1;
@@ -58,7 +58,7 @@ public class ImsTextSession implements ImsMediaSession {
         try {
             mSession.modifySession((TextConfig) config);
         } catch (RemoteException e) {
-            Log.e(TAG, "Failed to modify session: " + e);
+            Log.e(TAG, "Failed to modify session", e);
         }
     }
 
@@ -69,7 +69,7 @@ public class ImsTextSession implements ImsMediaSession {
         try {
             mSession.setMediaQualityThreshold(threshold);
         } catch (RemoteException e) {
-            Log.e(TAG, "Failed to set media quality threshold: " + e);
+            Log.e(TAG, "Failed to set media quality threshold", e);
         }
     }
 
@@ -82,7 +82,7 @@ public class ImsTextSession implements ImsMediaSession {
         try {
             mSession.sendRtt(text);
         } catch (RemoteException e) {
-            Log.e(TAG, "Failed to request video data usage: " + e);
+            Log.e(TAG, "Failed to request video data usage", e);
         }
     }
 }

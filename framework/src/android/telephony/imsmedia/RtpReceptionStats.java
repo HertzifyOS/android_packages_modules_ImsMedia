@@ -16,6 +16,7 @@
 
 package android.telephony.imsmedia;
 
+import android.annotation.Hide;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -27,9 +28,8 @@ import java.util.Objects;
 /**
  * Class to encapsulate RTP (Real-time Transport Protocol) reception parameters required to transfer
  * the reception statistics for the delay adjustment
- *
- * @hide
  */
+@Hide
 
 public final class RtpReceptionStats implements Parcelable {
     /* The timestamp reflects the sampling instant of the latest RTP packet received */
@@ -45,10 +45,8 @@ public final class RtpReceptionStats implements Parcelable {
     private int mJitterBufferMs;
     /* The round trip time delay in millisecond when latest RTP packet received */
     private int mRoundTripTimeMs;
-    /* Maximum 16bit value */
-    private static final int MAX_VALUE_16BIT = Short.MAX_VALUE;
 
-    /** @hide **/
+    @Hide
     public RtpReceptionStats(Parcel in) {
         mRtpTimestamp = in.readInt();
         mRtcpSrTimestamp = in.readInt();
@@ -65,27 +63,27 @@ public final class RtpReceptionStats implements Parcelable {
         this.mRoundTripTimeMs = roundtrip;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtpTimestamp() {
         return mRtpTimestamp;
     }
 
-    /** @hide **/
+    @Hide
     public int getRtcpSrTimestamp() {
         return mRtcpSrTimestamp;
     }
 
-    /** @hide **/
+    @Hide
     public long getRtcpSrNtpTimestamp() {
         return mRtcpSrNtpTimestamp;
     }
 
-    /** @hide **/
+    @Hide
     public int getJitterBufferMs() {
         return mJitterBufferMs;
     }
 
-    /** @hide **/
+    @Hide
     public int getRoundTripTimeMs() {
         return mRoundTripTimeMs;
     }
